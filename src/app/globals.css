@@ -5,19 +5,32 @@
   --bg-paper: #F2ECE1;
   --bg-card: #FFFFFF;
   --ink: #1C231C;
-  --ink-muted: #586357;
+  --ink-muted: #525E51;
   --forest: #2D5A3D;
+  --forest-dark: #234830;
   --forest-light: #3F7A54;
   --forest-soft: #E5EFE8;
   --terracotta: #C8643C;
+  --terracotta-text: #A34722;
   --terracotta-soft: #F9E9E1;
-  --amber: #C98A2E;
   --border-soft: #E5DDD0;
 }
 
 @theme inline {
   --color-background: var(--bg-cream);
   --color-foreground: var(--ink);
+  --color-cream: var(--bg-cream);
+  --color-paper: var(--bg-paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-forest: var(--forest);
+  --color-forest-dark: var(--forest-dark);
+  --color-forest-light: var(--forest-light);
+  --color-forest-soft: var(--forest-soft);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-text: var(--terracotta-text);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-border-soft: var(--border-soft);
   --font-sans: var(--font-jakarta);
   --font-serif: var(--font-fraunces);
 }
@@ -34,15 +47,12 @@ body {
   font-family: var(--font-fraunces), Georgia, serif;
 }
 
-/* Leaflet map refinements for editorial look */
-.leaflet-container {
-  font-family: var(--font-jakarta), system-ui, sans-serif;
-  background: #EAE5DA;
-  z-index: 1;
+::selection {
+  background-color: var(--forest-soft);
+  color: var(--ink);
 }
 
-.leaflet-control-attribution {
-  font-size: 10px !important;
-  background: rgba(250, 247, 242, 0.85) !important;
-  color: #586357 !important;
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { X, Cloud, LogOut, RefreshCw, Check, Mail } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import {
@@ -22,6 +22,23 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
   const [sent, setSent] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [open, onClose]);
 
   useEffect(() => {
     const supabase = getSupabaseBrowserClient();
@@ -107,29 +124,34 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1C231C]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl bg-[#FAF7F2] border border-[#E5DDD0] p-6 space-y-4 shadow-xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+        className="w-full max-w-md rounded-3xl bg-cream border border-border-soft p-6 space-y-4 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-[#E5EFE8] text-[#2D5A3D] flex items-center justify-center">
-              <Cloud className="w-4 h-4" />
-            </span>
-            <h2 className="font-editorial text-xl font-semibold text-[#1C231C]">
+          <div className="flex items-center gap-2.5">
+            <Cloud className="w-5 h-5 text-forest" aria-hidden="true" />
+            <h2
+              id="auth-modal-title"
+              className="font-editorial text-xl font-semibold text-ink"
+            >
               Account &amp; Sync
             </h2>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label="Close"
-            className="p-1.5 rounded-full text-[#586357] hover:bg-[#F2ECE1]"
+            aria-label="Close dialog"
+            className="min-w-11 min-h-11 -mr-2 rounded-full text-ink-muted hover:bg-paper flex items-center justify-center transition-colors"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 

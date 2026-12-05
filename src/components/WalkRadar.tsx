@@ -73,13 +73,13 @@ export function WalkRadar({
           <button
             type="button"
             onClick={onRevealHint}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#586357] hover:text-[#C8643C] transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-11 px-3 -mr-2 rounded-xl text-xs font-semibold text-ink-muted hover:text-terracotta-text hover:bg-paper transition-colors"
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Reveal pin</span>
           </button>
         ) : (
-          <span className="text-[11px] font-medium text-[#C8643C]">
+          <span className="text-xs font-semibold text-terracotta-text">
             Pin revealed
           </span>
         )}

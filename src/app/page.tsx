@@ -253,27 +253,27 @@ export default function TodayPage() {
 
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="p-3 rounded-2xl bg-white border border-[#E5DDD0] text-center">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#586357]">
-              Match Score
+          <div className="p-3 rounded-2xl bg-white border border-border-soft text-center">
+            <div className="text-xs font-semibold text-ink-muted">
+              Match
             </div>
-            <div className="font-editorial text-2xl font-semibold text-[#2D5A3D]">
+            <div className="font-editorial text-2xl font-semibold tabular-nums text-forest">
               {walk.similarity_score ?? 0}%
             </div>
           </div>
-          <div className="p-3 rounded-2xl bg-white border border-[#E5DDD0] text-center">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#586357]">
+          <div className="p-3 rounded-2xl bg-white border border-border-soft text-center">
+            <div className="text-xs font-semibold text-ink-muted">
               Distance
             </div>
-            <div className="font-editorial text-2xl font-semibold text-[#1C231C]">
+            <div className="font-editorial text-2xl font-semibold tabular-nums text-ink">
               {formatDistance(walk.distance_walked_m ?? 0)}
             </div>
           </div>
-          <div className="p-3 rounded-2xl bg-white border border-[#E5DDD0] text-center">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#586357]">
+          <div className="p-3 rounded-2xl bg-white border border-border-soft text-center">
+            <div className="text-xs font-semibold text-ink-muted">
               Streak
             </div>
-            <div className="font-editorial text-2xl font-semibold text-[#C8643C]">
+            <div className="font-editorial text-2xl font-semibold tabular-nums text-terracotta-text">
               {streak}d
             </div>
           </div>
@@ -305,20 +305,20 @@ export default function TodayPage() {
   // State 2: Active Hunt
   return (
     <section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2D5A3D] inline-flex items-center gap-1">
-            <Compass className="w-3.5 h-3.5" />
-            {DIFFICULTY_CONFIG[walk.difficulty].label}
-          </p>
-          <h1 className="font-editorial text-2xl font-semibold text-[#1C231C]">
+      <div className="flex items-start justify-between gap-2">
+        <div className="space-y-0.5">
+          <h1 className="font-editorial text-2xl font-semibold text-balance text-ink">
             Find this spot &amp; match the shot
           </h1>
+          <p className="text-xs font-medium text-forest inline-flex items-center gap-1">
+            <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+            {DIFFICULTY_CONFIG[walk.difficulty].label}
+          </p>
         </div>
         <button
           type="button"
           onClick={handleResetToday}
-          className="p-2 rounded-xl text-[#586357] hover:bg-[#F2ECE1] hover:text-[#1C231C] transition-colors"
+          className="min-w-11 min-h-11 -mr-1.5 rounded-xl text-ink-muted hover:bg-paper hover:text-ink flex items-center justify-center transition-colors"
           title="Pick a different distance"
           aria-label="Reset today's challenge"
         >

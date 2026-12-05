@@ -24,10 +24,7 @@ export function DifficultyPicker({
   return (
     <section className="space-y-6">
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2D5A3D]">
-          Today&apos;s Walk
-        </p>
-        <h1 className="font-editorial text-3xl leading-tight font-semibold text-[#1C231C]">
+        <h1 className="font-editorial text-3xl leading-tight font-semibold text-balance text-ink">
           How far do you want to wander today?
         </h1>
         <p className="text-sm text-[#586357] leading-relaxed">

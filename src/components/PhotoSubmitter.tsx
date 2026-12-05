@@ -135,7 +135,7 @@ export function PhotoSubmitter({
           </p>
         </div>
         {exifGps && (
-          <span className="px-2 py-0.5 rounded-full bg-[#E5EFE8] text-[#2D5A3D] text-[10px] font-semibold">
+          <span className="px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-xs font-semibold">
             EXIF GPS found
           </span>
         )}

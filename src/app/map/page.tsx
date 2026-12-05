@@ -32,13 +32,10 @@ export default function ExploredMapPage() {
   return (
     <section className="space-y-5">
       <div className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2D5A3D]">
-          Explored Neighborhood
-        </p>
-        <h1 className="font-editorial text-3xl font-semibold text-[#1C231C]">
+        <h1 className="font-editorial text-3xl font-semibold text-balance text-ink">
           Places you&apos;ve walked
         </h1>
-        <p className="text-sm text-[#586357]">
+        <p className="text-sm text-ink-muted">
           Every completed Street View spot drops a permanent pin on your map.
         </p>
       </div>

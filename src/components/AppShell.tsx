@@ -53,12 +53,12 @@ export function AppShell({ children }: AppShellProps) {
           <div className="flex items-center gap-2">
             <Link
               href="/journal"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F2ECE1] border border-[#E5DDD0] text-xs font-semibold text-[#1C231C] hover:bg-[#E5EFE8] transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-full bg-paper border border-border-soft text-xs font-semibold tabular-nums text-ink hover:bg-forest-soft transition-colors"
               title="Current daily walk streak"
             >
               <Flame
                 className={`w-3.5 h-3.5 ${
-                  streak > 0 ? "text-[#C8643C] fill-[#C8643C]" : "text-[#586357]"
+                  streak > 0 ? "text-terracotta fill-terracotta" : "text-ink-muted"
                 }`}
               />
               <span>{streak}d</span>
@@ -67,7 +67,7 @@ export function AppShell({ children }: AppShellProps) {
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="w-8 h-8 rounded-full bg-white border border-[#E5DDD0] flex items-center justify-center text-[#586357] hover:text-[#2D5A3D] hover:border-[#2D5A3D] transition-colors"
+              className="min-w-11 min-h-11 rounded-full bg-white border border-border-soft flex items-center justify-center text-ink-muted hover:text-forest hover:border-forest transition-colors"
               aria-label="Account and cloud sync"
             >
               <User className="w-4 h-4" />

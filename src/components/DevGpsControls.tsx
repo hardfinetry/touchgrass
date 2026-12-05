@@ -49,7 +49,7 @@ export function DevGpsControls({
           <Wrench className="w-3.5 h-3.5" />
           Dev / Demo GPS Simulator
           {isSimulated && (
-            <span className="ml-1 px-1.5 py-0.5 rounded bg-[#2D5A3D] text-[#FAF7F2] text-[10px]">
+            <span className="ml-1 px-2 py-0.5 rounded bg-forest text-cream text-xs">
               ACTIVE
             </span>
           )}
