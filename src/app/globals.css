@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-cream: #FAF7F2;
+  --bg-paper: #F2ECE1;
+  --bg-card: #FFFFFF;
+  --ink: #1C231C;
+  --ink-muted: #586357;
+  --forest: #2D5A3D;
+  --forest-light: #3F7A54;
+  --forest-soft: #E5EFE8;
+  --terracotta: #C8643C;
+  --terracotta-soft: #F9E9E1;
+  --amber: #C98A2E;
+  --border-soft: #E5DDD0;
+}
+
+@theme inline {
+  --color-background: var(--bg-cream);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-fraunces);
+}
+
+html,
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-editorial {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Leaflet map refinements for editorial look */
+.leaflet-container {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background: #EAE5DA;
+  z-index: 1;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(250, 247, 242, 0.85) !important;
+  color: #586357 !important;
+}

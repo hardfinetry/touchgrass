@@ -1,0 +1,16 @@
+{
+  "name": "TouchGrass — Daily Street View Walks",
+  "short_name": "TouchGrass",
+  "description": "A daily local scavenger hunt: walk to a nearby Street View spot and recreate the shot.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#2D5A3D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
