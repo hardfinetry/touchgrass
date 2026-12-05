@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import type L from "leaflet";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useEffect, useRef, useState } from "react";
 import { WalkRecord } from "@/lib/types";
+import { loadGoogleMaps } from "@/lib/google-maps";
 
 interface ExploredMapProps {
   walks: WalkRecord[];
@@ -12,81 +13,84 @@ interface ExploredMapProps {
 
 export function ExploredMap({ walks, selectedId, onSelect }: ExploredMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<L.Map | null>(null);
+  const [mapError, setMapError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
+    const markers: any[] = [];
 
     async function init() {
       if (!containerRef.current) return;
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
+      try {
+        const maps = await loadGoogleMaps();
+        if (cancelled || !containerRef.current) return;
+
+        const defaultCenter =
+          walks.length > 0
+            ? { lat: walks[0].target_lat, lng: walks[0].target_lng }
+            : { lat: 1.2897, lng: 103.8501 };
+
+        const map = new maps.Map(containerRef.current, {
+          center: defaultCenter,
+          zoom: 14,
+          disableDefaultUI: true,
+          zoomControl: true,
+          gestureHandling: "greedy",
+        });
+
+        const bounds = new maps.LatLngBounds();
+
+        walks.forEach((walk) => {
+          const isSelected = walk.id === selectedId;
+          const pos = { lat: walk.target_lat, lng: walk.target_lng };
+          const marker = new maps.Marker({
+            map,
+            position: pos,
+            title: walk.date,
+            zIndex: isSelected ? 20 : 10,
+            icon: {
+              path: maps.SymbolPath.CIRCLE,
+              scale: isSelected ? 10 : 8,
+              fillColor: isSelected ? "#C8643C" : "#2D5A3D",
+              fillOpacity: 1,
+              strokeColor: "#FFFFFF",
+              strokeWeight: 3,
+            },
+          });
+
+          marker.addListener("click", () => onSelect(walk));
+          markers.push(marker);
+          bounds.extend(pos);
+        });
+
+        if (walks.length > 1) {
+          map.fitBounds(bounds, 48);
+        }
+
+        setMapError(null);
+      } catch {
+        if (!cancelled) {
+          setMapError("Map unavailable (configure GOOGLE_MAPS_JS_API_KEY)");
+        }
       }
-
-      const leaflet = (await import("leaflet")).default;
-      if (cancelled || !containerRef.current) return;
-
-      const defaultCenter: [number, number] =
-        walks.length > 0
-          ? [walks[0].target_lat, walks[0].target_lng]
-          : [37.7694, -122.4862];
-
-      const map = leaflet.map(containerRef.current, {
-        center: defaultCenter,
-        zoom: 14,
-        zoomControl: false,
-      });
-
-      leaflet
-        .tileLayer(
-          "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-          {
-            attribution: "&copy; OpenStreetMap &copy; CARTO",
-            maxZoom: 19,
-          }
-        )
-        .addTo(map);
-
-      const bounds = leaflet.latLngBounds([]);
-
-      walks.forEach((walk) => {
-        const isSelected = walk.id === selectedId;
-        const marker = leaflet
-          .circleMarker([walk.target_lat, walk.target_lng], {
-            radius: isSelected ? 11 : 8,
-            color: "#FFFFFF",
-            weight: 3,
-            fillColor: isSelected ? "#C8643C" : "#2D5A3D",
-            fillOpacity: 1,
-          })
-          .addTo(map);
-
-        marker.on("click", () => onSelect(walk));
-        bounds.extend([walk.target_lat, walk.target_lng]);
-      });
-
-      if (walks.length > 1) {
-        map.fitBounds(bounds.pad(0.25), { maxZoom: 15 });
-      }
-
-      mapRef.current = map;
     }
 
     init();
 
     return () => {
       cancelled = true;
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
+      markers.forEach((m) => m.setMap(null));
     };
   }, [walks, selectedId, onSelect]);
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-[#E5DDD0] shadow-xs bg-[#EAE5DA]">
+    <div className="relative rounded-2xl overflow-hidden border border-[#E5DDD0] shadow-xs bg-[#EAE5DA]">
       <div ref={containerRef} className="w-full h-80" />
+      {mapError && (
+        <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-[#586357] bg-[#F2ECE1]">
+          {mapError}
+        </div>
+      )}
     </div>
   );
 }
