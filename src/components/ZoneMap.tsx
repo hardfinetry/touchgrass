@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type L from "leaflet";
 import { Coords } from "@/lib/types";
 
@@ -23,6 +23,7 @@ export function ZoneMap({
   const userMarkerRef = useRef<L.CircleMarker | null>(null);
   const targetMarkerRef = useRef<L.CircleMarker | null>(null);
   const zoneCircleRef = useRef<L.Circle | null>(null);
+  const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -34,6 +35,8 @@ export function ZoneMap({
       leafletRef.current = leaflet;
 
       const map = leaflet.map(containerRef.current, {
+        center: [zoneCenter.lat, zoneCenter.lng],
+        zoom: 15,
         zoomControl: false,
         attributionControl: true,
       });
@@ -68,12 +71,18 @@ export function ZoneMap({
         bounds.extend([userCoords.lat, userCoords.lng]);
       }
       map.fitBounds(bounds.pad(0.25), { maxZoom: 16 });
+      setTimeout(() => map.invalidateSize(), 150);
+      setMapReady(true);
     }
 
     init();
 
     return () => {
       cancelled = true;
+      setMapReady(false);
+      userMarkerRef.current = null;
+      targetMarkerRef.current = null;
+      zoneCircleRef.current = null;
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -87,7 +96,7 @@ export function ZoneMap({
   useEffect(() => {
     const map = mapRef.current;
     const leaflet = leafletRef.current;
-    if (!map || !leaflet || !userCoords) return;
+    if (!mapReady || !map || !leaflet || !userCoords) return;
 
     if (!userMarkerRef.current) {
       userMarkerRef.current = leaflet
@@ -103,13 +112,13 @@ export function ZoneMap({
     } else {
       userMarkerRef.current.setLatLng([userCoords.lat, userCoords.lng]);
     }
-  }, [userCoords]);
+  }, [mapReady, userCoords]);
 
   // Update revealed exact target pin
   useEffect(() => {
     const map = mapRef.current;
     const leaflet = leafletRef.current;
-    if (!map || !leaflet) return;
+    if (!mapReady || !map || !leaflet) return;
 
     if (revealedTarget) {
       if (!targetMarkerRef.current) {
@@ -133,7 +142,7 @@ export function ZoneMap({
       targetMarkerRef.current.remove();
       targetMarkerRef.current = null;
     }
-  }, [revealedTarget]);
+  }, [mapReady, revealedTarget]);
 
   return (
     <div className="relative rounded-2xl overflow-hidden border border-[#E5DDD0] shadow-xs bg-[#EAE5DA]">
