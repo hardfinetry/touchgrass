@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import { Footprints, MapPin, Sparkles, Loader2 } from "lucide-react";
+import { Footprints, MapPin, Loader2, ChevronRight } from "lucide-react";
 import { DIFFICULTY_CONFIG, Difficulty } from "@/lib/types";
 
 interface DifficultyPickerProps {
-  selected: Difficulty;
-  onSelect: (d: Difficulty) => void;
-  onGenerate: () => void;
-  loading: boolean;
+  loadingDifficulty: Difficulty | null;
+  onChoose: (d: Difficulty) => void;
   gpsStatus: "locating" | "ready" | "fallback";
   error?: string | null;
 }
@@ -16,13 +14,13 @@ interface DifficultyPickerProps {
 const DIFFICULTIES: Difficulty[] = ["short", "medium", "long"];
 
 export function DifficultyPicker({
-  selected,
-  onSelect,
-  onGenerate,
-  loading,
+  loadingDifficulty,
+  onChoose,
   gpsStatus,
   error,
 }: DifficultyPickerProps) {
+  const isBusy = loadingDifficulty !== null;
+
   return (
     <section className="space-y-6">
       <div className="space-y-2">
@@ -33,8 +31,8 @@ export function DifficultyPicker({
           How far do you want to wander today?
         </h1>
         <p className="text-sm text-[#586357] leading-relaxed">
-          We&apos;ll scout a few nearby Street View spots and pick the most
-          interesting walkable corner for you to find and photograph.
+          Pick a distance and we&apos;ll immediately scout nearby Street View
+          spots to pick the most interesting walkable corner.
         </p>
       </div>
 
@@ -48,51 +46,51 @@ export function DifficultyPicker({
         )}
       </div>
 
-      {/* Difficulty Cards */}
+      {/* Difficulty Action Cards */}
       <div className="grid gap-3">
         {DIFFICULTIES.map((key) => {
           const cfg = DIFFICULTY_CONFIG[key];
-          const isSelected = selected === key;
+          const isThisLoading = loadingDifficulty === key;
           return (
             <button
               key={key}
               type="button"
-              onClick={() => onSelect(key)}
-              disabled={loading}
-              className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between ${
-                isSelected
+              onClick={() => onChoose(key)}
+              disabled={isBusy}
+              className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between active:scale-[0.99] ${
+                isThisLoading
                   ? "bg-white border-[#2D5A3D] ring-2 ring-[#2D5A3D]/15 shadow-sm"
-                  : "bg-white/70 border-[#E5DDD0] hover:bg-white hover:border-[#C7BEB0]"
+                  : "bg-white/85 border-[#E5DDD0] hover:bg-white hover:border-[#2D5A3D] hover:shadow-xs disabled:opacity-55"
               }`}
             >
               <div className="flex items-center gap-3.5">
                 <span
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    isSelected
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    isThisLoading
                       ? "bg-[#2D5A3D] text-[#FAF7F2]"
-                      : "bg-[#F2ECE1] text-[#586357]"
+                      : "bg-[#E5EFE8] text-[#2D5A3D]"
                   }`}
                 >
-                  <Footprints className="w-5 h-5" />
+                  {isThisLoading ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <Footprints className="w-5 h-5" />
+                  )}
                 </span>
                 <div>
                   <div className="font-semibold text-[#1C231C] text-base">
                     {cfg.label}
                   </div>
                   <div className="text-xs text-[#586357]">
-                    {cfg.subtitle} · {cfg.estMinutes}
+                    {isThisLoading
+                      ? "Scouting nearby Street View spots…"
+                      : `${cfg.subtitle} · ${cfg.estMinutes}`}
                   </div>
                 </div>
               </div>
-              <span
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                  isSelected ? "border-[#2D5A3D]" : "border-[#CFC6B8]"
-                }`}
-              >
-                {isSelected && (
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#2D5A3D]" />
-                )}
-              </span>
+              {!isThisLoading && (
+                <ChevronRight className="w-5 h-5 text-[#8A9488]" />
+              )}
             </button>
           );
         })}
@@ -103,25 +101,6 @@ export function DifficultyPicker({
           {error}
         </div>
       )}
-
-      <button
-        type="button"
-        onClick={onGenerate}
-        disabled={loading}
-        className="w-full py-3.5 px-5 rounded-2xl bg-[#2D5A3D] hover:bg-[#234830] active:scale-[0.99] disabled:opacity-60 text-[#FAF7F2] font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2"
-      >
-        {loading ? (
-          <>
-            <Loader2 className="w-5 h-5 animate-spin" />
-            <span>Scouting nearby spots…</span>
-          </>
-        ) : (
-          <>
-            <Sparkles className="w-4 h-4" />
-            <span>Generate Today&apos;s Spot</span>
-          </>
-        )}
-      </button>
     </section>
   );
 }

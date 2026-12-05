@@ -40,8 +40,9 @@ export default function TodayPage() {
   const [loadingInitial, setLoadingInitial] = useState(true);
   const [walk, setWalk] = useState<WalkRecord | null>(null);
   const [streak, setStreak] = useState(0);
-  const [difficulty, setDifficulty] = useState<Difficulty>("short");
-  const [generating, setGenerating] = useState(false);
+  const [loadingDifficulty, setLoadingDifficulty] = useState<Difficulty | null>(
+    null
+  );
   const [genError, setGenError] = useState<string | null>(null);
 
   const hasGeolocation =
@@ -100,8 +101,8 @@ export default function TodayPage() {
     return () => navigator.geolocation.clearWatch(watchId);
   }, [hasGeolocation]);
 
-  const handleGenerate = async () => {
-    setGenerating(true);
+  const handleGenerate = async (chosenDifficulty: Difficulty) => {
+    setLoadingDifficulty(chosenDifficulty);
     setGenError(null);
     const origin = activeCoords ?? DEMO_DEFAULT_COORDS;
 
@@ -112,7 +113,7 @@ export default function TodayPage() {
         body: JSON.stringify({
           lat: origin.lat,
           lng: origin.lng,
-          difficulty,
+          difficulty: chosenDifficulty,
           date: getLocalDateString(),
         }),
       });
@@ -130,7 +131,7 @@ export default function TodayPage() {
     } catch {
       setGenError("Network error while generating your walk.");
     } finally {
-      setGenerating(false);
+      setLoadingDifficulty(null);
     }
   };
 
@@ -181,14 +182,12 @@ export default function TodayPage() {
     );
   }
 
-  // State 1: Pick difficulty & generate today's spot
+  // State 1: Pick difficulty & instantly generate today's spot
   if (!walk) {
     return (
       <DifficultyPicker
-        selected={difficulty}
-        onSelect={setDifficulty}
-        onGenerate={handleGenerate}
-        loading={generating}
+        loadingDifficulty={loadingDifficulty}
+        onChoose={handleGenerate}
         gpsStatus={gpsStatus}
         error={genError}
       />
