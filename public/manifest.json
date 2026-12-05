@@ -4,7 +4,7 @@
   "description": "A daily local scavenger hunt: walk to a nearby Street View spot and recreate the shot.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAF7F2",
+  "background_color": "#F4F7F4",
   "theme_color": "#2D5A3D",
   "icons": [
     {

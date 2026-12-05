@@ -37,9 +37,9 @@ export function AppShell({ children }: AppShellProps) {
   ];
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#FAF7F2] text-[#1C231C]">
+    <div className="min-h-dvh flex flex-col bg-cream text-ink">
       {/* Top Editorial Header */}
-      <header className="sticky top-0 z-30 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E5DDD0]">
+      <header className="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-border-soft">
         <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <span className="w-8 h-8 rounded-xl bg-[#2D5A3D] text-[#FAF7F2] flex items-center justify-center shadow-sm group-hover:bg-[#3F7A54] transition-colors">
@@ -82,7 +82,7 @@ export function AppShell({ children }: AppShellProps) {
       </main>
 
       {/* Bottom Mobile Navigation */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#E5DDD0] pb-[env(safe-area-inset-bottom)]">
+      <nav className="fixed bottom-0 inset-x-0 z-30 bg-cream/95 backdrop-blur-md border-t border-border-soft pb-[env(safe-area-inset-bottom)]">
         <div className="max-w-lg mx-auto px-6 h-16 flex items-center justify-around">
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = pathname === href;

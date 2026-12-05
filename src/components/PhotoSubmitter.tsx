@@ -154,7 +154,7 @@ export function PhotoSubmitter({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="w-full py-6 px-4 rounded-xl border-2 border-dashed border-[#D6CEC0] bg-[#FAF7F2] hover:border-[#2D5A3D] hover:bg-[#E5EFE8]/40 transition-colors flex flex-col items-center justify-center gap-2 text-[#2D5A3D]"
+          className="w-full py-6 px-4 rounded-xl border-2 border-dashed border-border-soft bg-cream hover:border-forest hover:bg-forest-soft/50 transition-colors flex flex-col items-center justify-center gap-2 text-forest"
         >
           <span className="w-11 h-11 rounded-full bg-[#E5EFE8] flex items-center justify-center">
             <Camera className="w-5 h-5" />

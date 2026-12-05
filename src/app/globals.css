@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #FAF7F2;
-  --bg-paper: #F2ECE1;
+  --bg-cream: #F4F7F4;
+  --bg-paper: #E9EFE9;
   --bg-card: #FFFFFF;
   --ink: #1C231C;
   --ink-muted: #525E51;
@@ -13,7 +13,7 @@
   --terracotta: #C8643C;
   --terracotta-text: #A34722;
   --terracotta-soft: #F9E9E1;
-  --border-soft: #E5DDD0;
+  --border-soft: #D8E2D8;
 }
 
 @theme inline {

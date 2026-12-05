@@ -157,7 +157,7 @@ export function ZoneMap({
           {mapError}
         </div>
       )}
-      <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#FAF7F2]/92 backdrop-blur-xs border border-[#E5DDD0] text-[11px] font-medium text-[#1C231C] shadow-xs pointer-events-none">
+      <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-cream/92 backdrop-blur-xs border border-border-soft text-xs font-medium text-ink shadow-xs pointer-events-none">
         {revealedTarget ? "Exact pin revealed" : "Search inside the green zone"}
       </div>
     </div>

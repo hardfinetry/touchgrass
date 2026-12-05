@@ -62,12 +62,12 @@ export function ShareCard({ walk, streak }: ShareCardProps) {
     canvas.height = 1080;
     const ctx = canvas.getContext("2d")!;
 
-    // Warm cream background
-    ctx.fillStyle = "#FAF7F2";
+    // Fresh botanical daylight background
+    ctx.fillStyle = "#F4F7F4";
     ctx.fillRect(0, 0, 1080, 1080);
 
-    // Subtle paper frame
-    ctx.strokeStyle = "#E5DDD0";
+    // Subtle frame
+    ctx.strokeStyle = "#D8E2D8";
     ctx.lineWidth = 4;
     ctx.strokeRect(36, 36, 1008, 1008);
 
